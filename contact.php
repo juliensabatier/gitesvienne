@@ -82,7 +82,7 @@ if ($objet === 'appel') {
     if (isset($all[$slot])) { flock($fh, LOCK_UN); fclose($fh); fail('Ce créneau vient d\'être réservé, merci d\'en choisir un autre.', 409); }
     $lim = date('Y-m-d H:i', time() - 7 * 86400);
     foreach ($all as $k => $v) if ($k < $lim) unset($all[$k]);
-    $all[$slot] = ['nom' => $nom, 'tel' => $tel, 'email' => $email, 'le' => date('Y-m-d H:i')];
+    $all[$slot] = ['nom' => $nom, 'tel' => $tel, 'email' => $email, 'domaine' => $domNom, 'type' => $type, 'message' => mb_substr($message, 0, 1000), 'le' => date('Y-m-d H:i')];
     ksort($all);
     ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($all, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
     fflush($fh); flock($fh, LOCK_UN); fclose($fh);
@@ -91,13 +91,11 @@ if ($objet === 'appel') {
     $MOIS = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
     $quand = $JOURS[(int)date('w', $t)] . ' ' . (int)date('j', $t) . ' ' . $MOIS[(int)date('n', $t)] . ' à ' . str_replace(':', ' h ', $rh);
     $fin = $t + 15 * 60;
-    $gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-          . '&text=' . rawurlencode("Appel $nom ($tel)")
-          . '&dates=' . date('Ymd\THis', $t) . '/' . date('Ymd\THis', $fin) . '&ctz=Europe/Paris'
-          . '&details=' . rawurlencode("Rendez-vous téléphonique pris sur gitesvienne.fr\nDomaine : $domNom\nType : $type\nTéléphone : $tel\nE-mail : $email" . ($message ? "\n\nMessage : $message" : ''));
+    // Lien vers un fichier .ics (agenda du téléphone Samsung, iPhone, Outlook...), protégé par une clé
+    $ical = $SITE . '/agenda.php?s=' . rawurlencode($slot) . '&k=' . substr(hash_hmac('sha256', $slot, 'gv-agenda-4Tq8Lm2Zr7'), 0, 20);
     $body = "Nouveau rendez-vous téléphonique pris sur gitesvienne.fr\n\n"
           . "QUAND : " . ucfirst($quand) . " (15 minutes)\nAPPELER : $nom au $tel\n\n"
-          . "Ajouter à mon agenda (Google Agenda) :\n$gcal\n\n"
+          . "AJOUTER À MON AGENDA (téléphone) : touchez ce lien puis ouvrez le fichier avec l'agenda Samsung :\n$ical\n\n"
           . "Domaine : $domNom\nType : $type\nDate de l'événement : " . ($fr($arr) ?: '-') . ($fr($dep) ? ' au ' . $fr($dep) : '') . "\n"
           . "Invités : " . ($nb ?: '-') . "\nCouchages : " . ($couch ?: '-') . "\n\nE-mail : $email\n\nMessage :\n" . ($message ?: '-') . "\n\n"
           . "Si ce créneau ne vous convient pas, rappelez le client pour en proposer un autre.\n"

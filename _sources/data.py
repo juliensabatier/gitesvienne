@@ -202,9 +202,10 @@ DOMAINES = [
     "atouts": ["Piscine chauffée", "Salon avec cheminée monumentale", "Cuisine moderne entièrement équipée", "Terrasse en bois et barbecue",
                "Chambre familiale avec lits superposés"],
     "acces": "Futuroscope 20 min, Poitiers 15 min, Vallée des Singes 20 min, Sanxay 15 min, Marais poitevin 30 min.",
-    "saisons": [], "default_saison": "W",
-    "tarifs": {"W": 600},
-    "periodes": {"W": "Week-end, 2 nuits minimum"},
+    "saisons": [[7, 24, 31, "S"], [8, 1, 31, "S"]], "default_saison": "W",
+    "tarifs": {"W": 600, "S": 2000},
+    "periodes": {"W": "Week-end, 2 nuits minimum", "S": "Du samedi au samedi, de la dernière semaine de juillet à fin août, tout compris"},
+    "unites": {"S": "la semaine"},
     "formule": "2 nuits minimum, location surtout le week-end",
     "options": [],
     "unite": "le week-end",
@@ -246,7 +247,7 @@ DOMAINES = [
   },
 ]
 
-SAISON_NOM = {"H": "Haute saison", "M": "Moyenne saison", "B": "Basse saison", "C": "Saison creuse", "W": "Week-end"}
+SAISON_NOM = {"H": "Haute saison", "M": "Moyenne saison", "B": "Basse saison", "C": "Saison creuse", "W": "Week-end", "S": "Semaine d'été"}
 
 # Instantané des iCal relevé le 2 novembre 2026 (sert de secours si ical.php ne répond pas).
 SNAPSHOT_DATE = "2026-11-02"

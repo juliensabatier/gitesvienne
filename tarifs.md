@@ -81,6 +81,7 @@ Plaquette complète (PDF) : https://gitesvienne.fr/plaquettes/plaquette-chateau-
 | Saison | Période | Prix |
 |---|---|---|
 | Week-end | Week-end, 2 nuits minimum | 600 € le week-end |
+| Semaine d'été | Du samedi au samedi, de la dernière semaine de juillet à fin août, tout compris | 2 000 € la semaine |
 
 Tarif « à partir de », confirmé selon les dates et le nombre de personnes.
 

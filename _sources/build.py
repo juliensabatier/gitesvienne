@@ -112,9 +112,9 @@ def slides():
     return "".join(out)
 
 def tarif_table(d):
-    order = [k for k in ["H", "M", "B", "C", "W"] if k in d["tarifs"]]
+    order = [k for k in ["H", "M", "B", "C", "W", "S"] if k in d["tarifs"]]
     rows = "".join(
-        f'<tr><th scope="row">{SAISON_NOM[k]}<small>{E(d["periodes"][k])}</small></th><td>{eur(d["tarifs"][k])}</td></tr>'
+        f'<tr><th scope="row">{SAISON_NOM[k]}<small>{E(d["periodes"][k])}</small></th><td>{eur(d["tarifs"][k])}{"<small>" + E(d["unites"][k]) + "</small>" if k in d.get("unites", {}) else ""}</td></tr>'
         for k in order)
     opts = ""
     if d["options"]:
@@ -418,9 +418,9 @@ def tarifs_md():
               f"- Type : {'domaine de mariage et de réception' if d['famille'] == 'mariage' else 'gîte de groupe'}",
               f"- Capacité : {s['couchages']} couchages" + (f", {s['convives']} convives assis, {s['debout']} debout" if s.get("convives") else ""),
               f"- Formule : {d['formule']}", ""]
-        order = [k for k in ["H", "M", "B", "C", "W"] if k in d["tarifs"]]
+        order = [k for k in ["H", "M", "B", "C", "W", "S"] if k in d["tarifs"]]
         L += ["| Saison | Période | Prix |", "|---|---|---|"]
-        L += [f"| {SAISON_NOM[k]} | {d['periodes'][k]} | {nb(d['tarifs'][k])} € {d['unite']} |" for k in order]
+        L += [f"| {SAISON_NOM[k]} | {d['periodes'][k]} | {nb(d['tarifs'][k])} € {d.get('unites', {}).get(k, d['unite'])} |" for k in order]
         if d["famille"] == "gite":
             L += ["", "Tarif « à partir de », confirmé selon les dates et le nombre de personnes."]
         if d["options"]:
@@ -455,7 +455,7 @@ def llms_txt():
     return "\n".join(L) + "\n"
 
 js_data = {
-    "domaines": [{k: d[k] for k in ["slug", "famille", "nom", "court", "saisons", "default_saison", "tarifs", "unite", "formule"]} for d in DOMAINES],
+    "domaines": [{k: d[k] for k in ["slug", "famille", "nom", "court", "saisons", "default_saison", "tarifs", "unite", "formule"]} | {"unites": d.get("unites", {})} for d in DOMAINES],
     "ical": ICAL, "snapshot": SNAPSHOT, "snapshotDate": SNAPSHOT_DATE, "saisonNom": SAISON_NOM,
     "email": CONTACT_EMAIL, "plaquettes": PLAQUETTES, "pages": {k: v[0] for k, v in PAGES.items()},
 }

@@ -592,7 +592,7 @@ function devisHTML(st){
   if (!st.a) return `<p class="eyebrow">${d.nom}</p><h3>Choisissez vos dates</h3><p class="hint">Touchez votre jour d'arrivée dans le calendrier, puis votre jour de départ.</p><p class="hint">${d.formule}.</p>`;
   const A = fromKey(st.a), s = saison(st.slug, A), prix = d.tarifs[s];
   if (!st.b) return `<p class="eyebrow">${d.nom}</p><h3>Arrivée le ${fmt(A,{weekday:"long",day:"numeric",month:"long"})}</h3>
-    <dl><dt>Saison</dt><dd>${DATA.saisonNom[s]}</dd><dt>Tarif de base</dt><dd>${eur(prix)} ${d.unite}</dd></dl><p class="hint">Touchez maintenant votre jour de départ.</p>`;
+    <dl><dt>Saison</dt><dd>${DATA.saisonNom[s]}</dd><dt>Tarif de base</dt><dd>${eur(prix)} ${(d.unites&&d.unites[s])||d.unite}</dd></dl><p class="hint">Touchez maintenant votre jour de départ.</p>`;
   const B = fromKey(st.b), nuits = Math.round((B-A)/864e5);
   let warn = "";
   if (d.famille==="gite" && nuits<2) warn = "Ce gîte se loue 2 nuits minimum.";
@@ -600,7 +600,7 @@ function devisHTML(st){
   if (st.slug==="borderie" && nuits<2) warn = "Le château se loue 2 nuits minimum.";
   return `<p class="eyebrow">${d.nom}</p><h3>${fmt(A,{day:"numeric",month:"short"})} au ${fmt(B,{day:"numeric",month:"short",year:"numeric"})}</h3>
     <dl><dt>Durée</dt><dd>${nuits} nuit${nuits>1?"s":""}</dd><dt>Saison</dt><dd>${DATA.saisonNom[s]}</dd><dt>Formule</dt><dd>${d.formule}</dd></dl>
-    <p class="hint" style="margin:4px 0 0">${d.famille==="gite"?"À partir de":"Tarif de base"}</p><p class="total">${eur(prix)} <small style="font:400 14px var(--f-body);color:var(--muted)">${d.unite}</small></p>
+    <p class="hint" style="margin:4px 0 0">${d.famille==="gite"?"À partir de":"Tarif de base"}</p><p class="total">${eur(prix)} <small style="font:400 14px var(--f-body);color:var(--muted)">${(d.unites&&d.unites[s])||d.unite}</small></p>
     ${warn?`<p class="warn">${warn}</p>`:""}
     <p class="hint" style="margin:0">Options et devis précis confirmés par e-mail.</p>
     <button class="btn btn--block" type="button" data-send>Demander ces dates</button>

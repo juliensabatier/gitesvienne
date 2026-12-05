@@ -376,7 +376,7 @@ def faq_domaine(d):
         q.append((f"Combien de personnes peut accueillir {nom} ?",
                   f"{nom} accueille {s['couchages']} personnes dans {s['chambres']} chambres, à Lusignan, dans la Vienne."))
         q.append((f"Quel est le prix d'un week-end à {nom} ?",
-                  f"À partir de {eur(lo)} {d['unite']}, pour {d['periodes']['W'][len('Week-end, '):].lower()}. Le tarif est confirmé selon les dates et le nombre de personnes."))
+                  f"À partir de {eur(min_price(d))} {d['unite']}, pour {d['periodes']['W'][len('Week-end, '):].lower()}" + (f", et {eur(d['tarifs']['H'])} {d['unite']} en juillet et août" if "H" in d["tarifs"] else "") + ". Le tarif est confirmé selon les dates et le nombre de personnes."))
         q.append(("La piscine est-elle chauffée ?", f"Oui, {nom} dispose d'une piscine chauffée."))
     q.append((f"Où se trouve {'le ' + nom if d['famille'] == 'mariage' else nom} ?", f"{d['adresse']}. Accès : {d['acces']}"))
     q.append(("Comment voir les dates libres ?",

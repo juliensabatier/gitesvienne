@@ -1,6 +1,6 @@
 # Tarifs : Gîtes Vienne (gitesvienne.fr)
 
-Mis à jour le 26 novembre 2026. Prix en euros TTC, location du lieu entier. Disponibilités en temps réel sur chaque page du site.
+Mis à jour le 5 décembre 2026. Prix en euros TTC, location du lieu entier. Disponibilités en temps réel sur chaque page du site.
 Réservation et visites : Julien Sabatier, 06 18 70 82 19, contact@gitesvienne.fr.
 
 ## Domaine de Persine · Lusignan (86)
@@ -93,6 +93,7 @@ Tarif « à partir de », confirmé selon les dates et le nombre de personnes.
 
 | Saison | Période | Prix |
 |---|---|---|
+| Haute saison | Week-ends de juillet et août, 2 nuits minimum | 950 € le week-end |
 | Week-end | Week-end, 2 nuits minimum | 800 € le week-end |
 
 Tarif « à partir de », confirmé selon les dates et le nombre de personnes.

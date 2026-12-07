@@ -229,7 +229,7 @@ def jsonld(only=None):
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Gîtes Vienne",
          "description": SITE_DESC, "inLanguage": "fr-FR", "publisher": {"@id": f"{SITE}/#org"}},
         {"@type": "WebPage", "@id": f"{SITE}/#webpage", "url": f"{SITE}/",
-         "name": "Gîtes Vienne · Domaines de mariage et gîtes de groupe dans la Vienne (86)",
+         "name": "Gîte de mariage et gîte de groupe dans la Vienne (86) · Gîtes Vienne, Lusignan",
          "description": SITE_PAGE_DESC, "inLanguage": "fr-FR",
          "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#org"},
          "primaryImageOfPage": {"@type": "ImageObject", "url": f"{SITE}/img/borderie-card.jpg"},
@@ -304,12 +304,33 @@ def devis_form():
 })();
 </script>'''
 
+def section_html(sec):
+    h2, items = sec
+    out = f"<h2>{E(h2)}</h2>"
+    for it in items:
+        if isinstance(it, str):
+            out += f"<p>{E(it)}</p>"
+        elif it[0] == "ul":
+            out += "<ul>" + "".join(f"<li>{E(x)}</li>" for x in it[1]) + "</ul>"
+        elif it[0] == "ol":
+            out += "<ol>" + "".join(f"<li>{E(x)}</li>" for x in it[1]) + "</ol>"
+        elif it[0] == "table":
+            head = "".join(f"<th>{E(h)}</th>" for h in it[1])
+            rows = "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in it[2])
+            out += f'<div class="article__table"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+        elif it[0] == "links":
+            out += '<p class="article__links">' + "".join(f'<a class="btn btn--ghost" href="{u}">{E(l)}</a>' for l, u in it[1]) + "</p>"
+    return out
+
 def theme_body(t):
     doms = {d["slug"]: d for d in DOMAINES}
     intro = "".join(f"<p>{E(x)}</p>" for x in t["intro"])
-    pts = "".join(f"<li><b>{E(a)}</b><span>{E(b)}</span></li>" for a, b in t["points"])
+    pts = "".join(f"<li><b>{E(a)}</b><span>{E(b)}</span></li>" for a, b in t.get("points", []))
+    pts = f'<ul class="theme__pts">{pts}</ul>' if pts else ""
     faq = "".join(f'<details class="faq__item"><summary>{E(q)}</summary><p>{E(r)}</p></details>' for q, r in t["faq"])
-    others = "".join(f'<a class="btn btn--ghost" href="/{o["slug"]}/">{E(o["eyebrow"])}</a>' for o in THEMES if o["slug"] != t["slug"])
+    others = "".join(f'<a class="btn btn--ghost" href="/{o["slug"]}/">{E(o["eyebrow"])}</a>' for o in THEMES if o["slug"] != t["slug"] and not o.get("article"))
+    lire = "".join(f'<li><a href="/{o["slug"]}/">{E(o["h1_txt"] if o.get("h1_txt") else o["eyebrow"])}</a></li>' for o in THEMES if o.get("article") and o["slug"] != t["slug"])
+    lire = f'<div class="article__more"><p class="eyebrow">Nos guides</p><ul>{lire}</ul></div>' if lire else ""
     cards = "".join(card(doms[s]) for s in t["domaines"])
     photos = "".join(f'<figure><button type="button" class="ph" data-full="/img/{s}.jpg" data-cap="{E(c)}"><img src="/img/{s}-s.jpg" alt="{E(c)}" loading="lazy"></button><figcaption>{E(c)}</figcaption></figure>' for s, c in t.get("photos", []))
     galerie = f'<section class="section" style="padding-top:0"><div class="wrap"><div class="galerie">{photos}</div></div></section>' if photos else ""
@@ -318,6 +339,9 @@ def theme_body(t):
     <div class="cards cards--3">{cards}</div>
   </div>
 </section>''' if cards else ""
+    secs = "".join(section_html(x) for x in t.get("sections", []))
+    secs = f'<section class="section" style="padding-top:0"><div class="wrap article">{secs}</div></section>' if secs else ""
+    byline = f'<p class="article__by">Par {E(CONSEILLER["prenom"])} {E(CONSEILLER["nom"])}, gestionnaire des cinq lieux depuis 2017 · mis à jour le {MAJ_TXT}</p>' if t.get("article") else ""
     devis = devis_form() if t.get("devis") else ""
     actions = ('<a class="btn" href="#demande-devis">Demander un devis</a><a class="btn btn--ghost" href="#contact" data-ask="persine" data-mode="visite">Demander une visite</a><a class="btn btn--ghost" href="tel:' + PHONE_INTL + '">Appeler</a><a class="btn btn--ghost" href="/plaquettes/plaquette-seminaire-domaine-de-persine.pdf" target="_blank" rel="noopener">Télécharger la plaquette</a>') if t.get("devis") else \
               '<a class="btn" href="/#disponibilites">Voir les dates libres</a><a class="btn btn--ghost" href="#contact" data-ask="" data-mode="visite">Demander une visite</a><a class="btn btn--ghost" href="#contact" data-ask="" data-mode="appel">Prendre rendez-vous téléphonique</a>'
@@ -326,17 +350,19 @@ def theme_body(t):
   <div class="wrap">
     <p class="eyebrow mark">{E(t['eyebrow'])}</p>
     <h1 class="theme__h1">{t['h1']}</h1>
+    {byline}
     <div class="theme__intro">{intro}</div>
-    <ul class="theme__pts">{pts}</ul>
+    {pts}
     <div class="actions">{actions}</div>
   </div>
 </section>
-{galerie}{cartes}{devis}
+{secs}{galerie}{cartes}{devis}
 <section class="section faq" style="padding-top:0">
   <div class="wrap faq__wrap">
     <h2>Questions fréquentes</h2>
     {faq}
     <p class="faq__more">Voir aussi : {others} <a class="btn btn--ghost" href="/">Tous les domaines</a></p>
+    {lire}
   </div>
 </section>'''
 
@@ -345,6 +371,10 @@ def theme_jsonld(t):
         {"@type": "WebPage", "@id": f"https://gitesvienne.fr/{t['slug']}/", "name": t["title"], "description": t["desc"],
          "isPartOf": {"@id": "https://gitesvienne.fr/#org"}, "inLanguage": "fr-FR"},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in t["faq"]]},
+    ] + ([{"@type": "Article", "headline": t.get("h1_txt", t["title"]), "description": t["desc"], "inLanguage": "fr-FR",
+           "datePublished": t.get("date", MAJ.isoformat()), "dateModified": MAJ.isoformat(),
+           "author": {"@type": "Person", "name": f"{CONSEILLER['prenom']} {CONSEILLER['nom']}", "url": "https://gitesvienne.fr/"},
+           "publisher": {"@id": "https://gitesvienne.fr/#org"}, "mainEntityOfPage": f"https://gitesvienne.fr/{t['slug']}/"}] if t.get("article") else []) + [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Gîtes Vienne", "item": "https://gitesvienne.fr/"},
             {"@type": "ListItem", "position": 2, "name": t["eyebrow"], "item": f"https://gitesvienne.fr/{t['slug']}/"}]},
@@ -390,6 +420,7 @@ def faq_html(d):
     <h2>Questions fréquentes sur {"le " if d["famille"] == "mariage" else ""}{E(d["nom"])}</h2>
     {items}
     <p class="hint">Tarifs et informations mis à jour le {MAJ_TXT}. Disponibilités en temps réel.</p>
+    <p class="hint">{'<a href="/gite-vienne/">Comparer nos deux gîtes dans la Vienne</a> · <a href="/conseils/week-end-groupe-futuroscope/">Que faire autour de Lusignan</a>' if d["famille"] == "gite" else '<a href="/gite-mariage-vienne/">Nos trois domaines de mariage dans la Vienne</a> · <a href="/conseils/organiser-mariage-vienne/">Bien choisir son lieu de mariage</a>'}</p>
   </div>'''
 
 def page_jsonld(d):
@@ -492,7 +523,7 @@ if PREVIEW:
     out = out.replace('<!--HEAD-->', '<meta name="claude:viewport-fit-sides" content="cover">').replace("<!--BODY-->", "").replace("<!--HOME-->", "").replace("<!--/HOME-->", "")
     write(os.path.join(ROOT, "preview.html"), out)
 else:
-    home = common(tpl.replace("%%TITLE%%", "Gîtes Vienne · Domaines de mariage et gîtes de groupe dans la Vienne (86)")).replace("%%FICHES%%", "").replace("%%JSONLD%%", jsonld())
+    home = common(tpl.replace("%%TITLE%%", "Gîte de mariage et gîte de groupe dans la Vienne (86) · Gîtes Vienne, Lusignan")).replace("%%FICHES%%", "").replace("%%JSONLD%%", jsonld())
     write(os.path.join(ROOT, "index.html"), wrap(home.replace("<!--HOME-->", "").replace("<!--/HOME-->", "")))
     for d in DOMAINES:
         url, ttl, desc = PAGES[d["slug"]]

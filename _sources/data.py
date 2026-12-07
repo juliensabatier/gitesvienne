@@ -58,9 +58,9 @@ PAGES = {
                "Château de mariage à Boivre-la-Vallée (86), 25 min de Poitiers : 49 couchages, salle de réception, chalet de 100 m², parc avec kiosque. Tarifs, photos et disponibilités."),
   "borderie": ("/chateau-de-la-borderie/", "Château de la Borderie · Château de mariage 93 couchages en Charente",
                "Château de mariage privatisé à Benest (16), aux portes de la Vienne : 93 couchages, salle de réception de 140 m², piscine, parc de 19 hectares. Tarifs, photos et disponibilités."),
-  "melior":   ("/clos-de-melior/", "Le Clos de Mélior · Gîte 12 personnes avec piscine à Lusignan, près du Futuroscope",
+  "melior":   ("/clos-de-melior/", 'Gîte 12 personnes avec piscine dans la Vienne · Le Clos de Mélior, Lusignan',
                "Gîte de caractère à Lusignan (86) pour 12 personnes : piscine chauffée, grande cheminée, 4 chambres, à 20 min du Futuroscope. Tarifs, photos et disponibilités."),
-  "elinas":   ("/villa-elinas/", "Villa d'Elinas · Gîte 14 personnes avec piscine à Lusignan, près du Futuroscope",
+  "elinas":   ("/villa-elinas/", "Gîte 14 personnes avec piscine dans la Vienne · Villa d'Elinas, Lusignan",
                "Grand gîte de groupe à Lusignan (86) pour 14 personnes : piscine chauffée, billard, salle de fitness, 6 chambres, à 20 min du Futuroscope. Tarifs, photos et disponibilités."),
 }
 

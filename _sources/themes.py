@@ -56,8 +56,8 @@ THEMES = [
       ("La Villa d'Elinas : 14 personnes", "6 chambres, 4 salles de bain, piscine chauffée, billard, fitness, jardin clos sans vis-à-vis. Dès 800 € le week-end, 950 € en juillet et août."),
       ("Ensemble : 26 personnes", "Les deux gîtes sont à deux minutes l'un de l'autre, à Lusignan. Pour un groupe encore plus grand, les domaines se louent jusqu'à 93 couchages."),
     ],
-    "photos": [("elinas-10", "La piscine chauffée de la Villa d'Elinas"), ("melior-01", "Le salon et sa cheminée monumentale au Clos de Mélior"),
-               ("elinas-01", "La cuisine et la salle à manger de la Villa d'Elinas")],
+    "photos": [("elinas-10", "La piscine chauffée de la Villa d'Elinas"), ("melior-07", "La terrasse et la piscine chauffée du Clos de Mélior"),
+               ("melior-01", "Le salon et sa cheminée monumentale au Clos de Mélior"), ("elinas-01", "La cuisine et la salle à manger de la Villa d'Elinas")],
     "domaines": ["melior", "elinas", "persine"],
     "sections": [
       ("Clos de Mélior ou Villa d'Elinas : lequel choisir ?", [

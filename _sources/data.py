@@ -209,8 +209,12 @@ DOMAINES = [
     "formule": "2 nuits minimum, location surtout le week-end",
     "options": [],
     "unite": "le week-end",
-    "photos": [("melior-01","Le salon et sa cheminée en pierre"),("melior-02","La cuisine et la grande table"),("melior-03","Chambre à la cheminée"),
-               ("melior-04","Chambre sous les poutres"),("melior-05","Chambre familiale"),("melior-06","L'escalier de pierre")],
+    "photos": [("melior-07","La terrasse en bois et la piscine chauffée, face à la vallée"),("melior-01","Le salon et sa cheminée en pierre"),
+               ("melior-09","Le coin repas au pied de la cheminée monumentale"),("melior-02","La cuisine et la grande table"),
+               ("melior-10","Chambre sous les poutres et colombages"),("melior-03","Chambre à la cheminée"),("melior-13","Une chambre double sous les colombages"),
+               ("melior-04","Chambre sous les poutres"),("melior-05","Chambre familiale"),("melior-12","Le coin bureau d'une chambre"),
+               ("melior-11","Le passage en pierre entre les pièces"),("melior-06","L'escalier de pierre"),
+               ("melior-08","La porte d'entrée du XVe siècle, gîte labellisé Gîtes de France")],
   },
   {
     "slug": "elinas", "famille": "gite",
@@ -295,7 +299,7 @@ SCHEMA = {
   },
   "melior": {
     "description": "Gîte de groupe dans le bourg médiéval de Lusignan (Vienne) : une demeure du XVe siècle avec grande cheminée et piscine chauffée, 12 couchages et 4 chambres, à 20 minutes du Futuroscope.",
-    "images": ["melior-card.jpg"],
+    "images": ["melior-card.jpg", "melior-07.jpg", "melior-09.jpg"],
     "rue": None, "cp": "86600", "ville": "Lusignan", "departement": "Vienne (86)",
     "hebergement": "Le Clos de Mélior", "couchages": 12, "chambres": 4,
     "equipements": ["Piscine chauffée", "Grande cheminée", "Demeure du XVe siècle"],
